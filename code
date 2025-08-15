@@ -1,0 +1,22 @@
+extends Node3D
+
+@onready var buzzSound = $buzz
+@onready var timer = $audiotimer1
+var copySound
+var curSound = buzzSound
+
+var rng = RandomNumberGenerator.new() 
+
+func _ready() -> void:
+	_on_audiotimer_1_timeout()
+
+func _on_audiotimer_1_timeout() -> void:
+	var copy = buzzSound.duplicate()
+	add_child(copy)
+	copy.play()
+	curSound = copy
+	timer.start()
+	await get_tree().create_timer(0.5, false).timeout
+	if copySound:
+		copySound.queue_free()
+	copySound = copy
